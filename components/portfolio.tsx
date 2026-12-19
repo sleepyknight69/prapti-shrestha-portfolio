@@ -73,10 +73,13 @@ function Hero() {
   return <section id="home" className="hero">
     <div className="hero-copy">
       <div className="hero-copy-inner">
-        <Reveal><p className="eyebrow"><span className="eyebrow-line" />ACTRESS Â· MODEL Â· DANCER Â· PERFORMER</p></Reveal>
-        <Reveal delay={0.06}><p className="hero-hello">Hello, I&apos;m</p><h1>Prapti<br /><em>Shrestha</em></h1></Reveal>
+        <Reveal><p className="eyebrow"><span className="eyebrow-line" />ACTRESS &middot; MODEL &middot; DANCER &middot; PERFORMER</p></Reveal>
+        <Reveal delay={0.06} className="hero-intro">
+          <div><p className="hero-hello">Hello, I&apos;m</p><h1>Prapti<br /><em>Shrestha</em></h1></div>
+          <Image className="hero-mobile-portrait" src="/images/gallery/roses.webp" alt="Prapti Shrestha beside red roses" width={280} height={280} sizes="(max-width: 600px) 33vw, 0px" />
+        </Reveal>
         <Reveal delay={0.13}><p className="hero-roles">Actress <span>|</span> Model <span>|</span> Dancer <span>|</span> Performer</p><p className="hero-slogan">{site.slogan}</p><p className="hero-description">A passionate and versatile artist bringing creativity, expression and authenticity to every performance, from the stage to the screen.</p></Reveal>
-        <Reveal delay={0.19} className="hero-actions"><a className="button button-dark" href="#film-projects">Explore My Work <ArrowUpRight size={16} /></a><DownloadLink className="button button-outline">Download Portfolio</DownloadLink><a className="text-link" href="#contact">Contact Me <ArrowRight size={16} /></a></Reveal>
+        <Reveal delay={0.19} className="hero-actions"><a className="text-link" href="#contact">Contact Me <ArrowRight size={16} /></a></Reveal>
         <Reveal delay={0.25} className="hero-lower"><span className="availability"><span className="availability-dot" /> Available for Auditions &amp; Collaborations</span><SocialLinks /></Reveal>
       </div>
       <a href="#highlights" className="scroll-cue" aria-label="Scroll to career highlights"><ArrowDown size={15} /> SCROLL TO DISCOVER</a>

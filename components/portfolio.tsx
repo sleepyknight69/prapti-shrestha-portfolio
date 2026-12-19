@@ -90,7 +90,7 @@ function Highlights() {
 }
 
 function About() {
-  return <section id="about" className="about-section section-pad"><div className="page-container about-layout"><Reveal className="about-art"><div className="about-photo"><Image src={site.portrait} alt="Portrait of Prapti Shrestha" fill sizes="(max-width: 900px) 90vw, 35vw" /></div><div className="about-art-note"><span className="script-mark">P<span>.</span></span><p>Movement.<br />Expression.<br />Storytelling.</p></div></Reveal><div className="about-content"><SectionHeading eyebrow="01 / ABOUT THE ARTIST" title="Meet Prapti Shrestha" /><Reveal><p className="lead-copy">A passionate and versatile Nepali artist with a strong foundation in dance, modeling and on-camera performance.</p><p>Prapti&apos;s creative journey includes official music videos, dance covers, advertisements, promotional campaigns and film acting. Having trained with The Cartoonz Crew Dance Studio since 2019, she continues to explore new creative opportunities through acting, movement, storytelling and artistic expression.</p><p>Her ambition is to establish a meaningful career in the entertainment industry while bringing dedication, authenticity and confidence to every project.</p></Reveal><Reveal className="fact-grid">{site.facts.map(fact => <div className="fact" key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}</Reveal><Reveal><DownloadLink className="underlined-link">Download Artist Portfolio <ArrowUpRight size={17} /></DownloadLink></Reveal></div></div></section>;
+  return <section id="about" className="about-section section-pad"><div className="page-container about-layout"><Reveal className="about-art"><div className="about-photo"><Image src="/images/gallery/roses.webp" alt="Prapti Shrestha beside garden roses" fill sizes="(max-width: 900px) 90vw, 35vw" /></div><div className="about-art-note"><span className="script-mark">P<span>.</span></span><p>Movement.<br />Expression.<br />Storytelling.</p></div></Reveal><div className="about-content"><SectionHeading eyebrow="01 / ABOUT THE ARTIST" title="Meet Prapti Shrestha" /><Reveal><p className="lead-copy">A passionate and versatile Nepali artist with a strong foundation in dance, modeling and on-camera performance.</p><p>Prapti&apos;s creative journey includes official music videos, dance covers, advertisements, promotional campaigns and film acting. Having trained with The Cartoonz Crew Dance Studio since 2019, she continues to explore new creative opportunities through acting, movement, storytelling and artistic expression.</p><p>Her ambition is to establish a meaningful career in the entertainment industry while bringing dedication, authenticity and confidence to every project.</p></Reveal><Reveal className="fact-grid">{site.facts.map(fact => <div className="fact" key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}</Reveal><Reveal><DownloadLink className="underlined-link">Download Artist Portfolio <ArrowUpRight size={17} /></DownloadLink></Reveal></div></div></section>;
 }
 
 function ProjectDialog({ project, onClose, onWatch }: { project: Project; onClose: () => void; onWatch: (url: string) => void }) {
@@ -121,7 +121,7 @@ function Dialog({ children, onClose, label, className = "" }: { children: ReactN
 
 function FilmFeature({ onDetails, onWatch }: { onDetails: (project: Project) => void; onWatch: (url: string) => void }) {
   const film = projects.find(p => p.id === "kangal-karodpati")!;
-  return <section id="film-projects" className="film-section section-pad"><div className="page-container"><SectionHeading eyebrow="02 / FEATURE FILM" title="The next chapter unfolds." light intro="A screen debut and a new space for storytelling." /><Reveal className="film-feature"><div className="film-image"><Image src={site.portrait} alt="Artist portrait of Prapti Shrestha; film promotional imagery is forthcoming" fill sizes="(max-width: 900px) 100vw, 44vw" /><span className="film-image-tag">ARTIST PORTRAIT</span></div><div className="film-copy"><div className="film-index"><span>FEATURED FILM</span><span>01 â€” 01</span></div><div><p className="film-kicker">FILM DEBUT / SHOOTING COMPLETED</p><h3>Kangal<br /><em>Karodpati</em></h3><p className="film-description">{film.description}</p><div className="film-meta"><div><span>PROJECT</span><strong>Feature Film</strong></div><div><span>ARTIST</span><strong>Prapti Shrestha</strong></div><div><span>STATUS</span><strong>Shooting completed</strong></div></div><div className="film-actions"><button type="button" className="button button-light" onClick={() => onDetails(film)}>View Film Details <ArrowUpRight size={16} /></button>{film.videoUrl && <button type="button" className="film-watch" onClick={() => onWatch(film.videoUrl!)}><Play size={15} /> Watch Trailer</button>}</div></div></div></Reveal><p className="film-footnote">Additional film stills, posters and trailers will appear here when official media is available.</p></div></section>;
+  return <section id="film-projects" className="film-section section-pad"><div className="page-container"><SectionHeading eyebrow="02 / FEATURE FILM" title="The next chapter unfolds." light intro="A screen debut and a new space for storytelling." /><Reveal className="film-feature"><div className="film-image"><Image src={film.image || site.portrait} alt={film.imageAlt || "Prapti Shrestha"} fill sizes="(max-width: 900px) 100vw, 44vw" /><span className="film-image-tag">BEHIND THE SCENES</span></div><div className="film-copy"><div className="film-index"><span>FEATURED FILM</span><span>01 â€” 01</span></div><div><p className="film-kicker">FILM DEBUT / SHOOTING COMPLETED</p><h3>Kangal<br /><em>Karodpati</em></h3><p className="film-description">{film.description}</p><div className="film-meta"><div><span>PROJECT</span><strong>Feature Film</strong></div><div><span>ARTIST</span><strong>Prapti Shrestha</strong></div><div><span>STATUS</span><strong>Shooting completed</strong></div></div><div className="film-actions"><button type="button" className="button button-light" onClick={() => onDetails(film)}>View Film Details <ArrowUpRight size={16} /></button>{film.videoUrl && <button type="button" className="film-watch" onClick={() => onWatch(film.videoUrl!)}><Play size={15} /> Watch Trailer</button>}</div></div></div></Reveal><p className="film-footnote">Additional film stills, posters and trailers will appear here when official media is available.</p></div></section>;
 }
 
 function Projects({ onDetails, onWatch }: { onDetails: (project: Project) => void; onWatch: (url: string) => void }) {
@@ -140,31 +140,60 @@ function Achievements() {
   return <section id="achievements" className="awards-section section-pad"><div className="page-container awards-layout"><div className="awards-intro"><SectionHeading eyebrow="05 / RECOGNITION" title="Milestones of dedication." intro="Recognition across performance, competition and sport." /><Reveal className="award-emblem"><Trophy size={54} strokeWidth={1.1} /><span>DISCIPLINE<br />MEETS EXPRESSION</span></Reveal></div><div className="award-list">{site.achievements.map((item, i) => <Reveal key={item.title} delay={i * 0.04} className="award-item"><span className="award-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div><Award className="award-icon" size={22} strokeWidth={1.2} /></Reveal>)}</div></div></section>;
 }
 
-function Gallery({ onOpen }: { onOpen: (index: number) => void }) {
+function Gallery() {
   const [category, setCategory] = useState<(typeof galleryCategories)[number]>("All Photos");
-  const visible = category === "All Photos" ? gallery : gallery.filter(image => image.category === category);
-  return <section id="gallery" className="gallery-section section-pad"><div className="page-container"><SectionHeading eyebrow="06 / GALLERY" title="In every frame." intro="A growing collection of portraits, performance moments and character explorations." /><div className="filter-list gallery-filters" role="group" aria-label="Filter gallery">{galleryCategories.map(item => <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>{visible.length ? <div className="gallery-grid">{visible.map(image => <button className="gallery-item" style={{ aspectRatio: `${image.width} / ${image.height}` }} type="button" key={image.id} onClick={() => onOpen(gallery.findIndex(item => item.id === image.id))} aria-label={`Open ${image.alt} in full screen`}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 700px) 100vw, 42vw" loading="lazy" /><span className="gallery-overlay"><span>{image.category}</span><strong>{image.caption || image.alt}</strong><ArrowUpRight size={21} /></span></button>)}<div className="gallery-editorial"><span className="gi-small">THE ART OF BECOMING</span><strong>Every role begins with a new perspective.</strong><p>More genuine portfolio imagery will join this collection as it is approved for publication.</p><span className="gallery-star">âœ³</span></div></div> : <div className="gallery-empty"><p>Verified {category.toLowerCase()} photographs will appear here when available.</p></div>}<Reveal className="character-looks"><div><p className="eyebrow"><span className="eyebrow-line" />CHARACTER LOOKS</p><h3>Many expressions.<br /><em>One artist.</em></h3></div><p>Future character portraits will explore different expressions, outfits and creative transformations as new photography becomes available.</p></Reveal></div></section>;
+  const [index, setIndex] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const photos = category === "All Photos" ? gallery : gallery.filter(image => image.category === category);
+  const previewCount = 9;
+
+  return <section id="gallery" className="gallery-section section-pad">
+    <div className="page-container">
+      <SectionHeading eyebrow="06 / GALLERY" title="In every frame." intro="Portraits, runway appearances and moments behind the scenes." />
+      <div className="filter-list gallery-filters" role="group" aria-label="Filter gallery">
+        {galleryCategories.map(item => (
+          <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item}
+            onClick={() => { setCategory(item); setExpanded(false); }}>{item}</button>
+        ))}
+      </div>
+      <div className="gallery-grid" id="gallery-photos">
+        {(expanded ? photos : photos.slice(0, previewCount)).map((image, i) => (
+          <button className="gallery-item" style={{ aspectRatio: image.width / image.height }} type="button"
+            key={image.id} onClick={() => setIndex(i)} aria-label={`Open ${image.alt} in full screen`}>
+            <Image src={image.src} alt={image.alt} fill sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 33vw" />
+            <span className="gallery-overlay"><span>{image.category}</span><strong>{image.caption || image.alt}</strong><ArrowUpRight size={21} /></span>
+          </button>
+        ))}
+      </div>
+      {photos.length > previewCount && <button className="underlined-link" type="button" aria-expanded={expanded}
+        aria-controls="gallery-photos" onClick={() => {
+          if (expanded) document.getElementById("gallery")?.scrollIntoView();
+          setExpanded(!expanded);
+        }}>{expanded ? "Show fewer photos" : `View all ${photos.length} photos`}</button>}
+    </div>
+    {index !== null && <GalleryDialog photos={photos} index={index} onClose={() => setIndex(null)} onChange={setIndex} />}
+  </section>;
 }
 
-function GalleryDialog({ index, onClose, onChange }: { index: number; onClose: () => void; onChange: (index: number) => void }) {
-  const image = gallery[index];
+function GalleryDialog({ photos, index, onClose, onChange }: { photos: typeof gallery; index: number; onClose: () => void; onChange: (index: number) => void }) {
+  const image = photos[index];
   const startX = useRef<number | null>(null);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft" && gallery.length > 1) onChange((index - 1 + gallery.length) % gallery.length);
-      if (event.key === "ArrowRight" && gallery.length > 1) onChange((index + 1) % gallery.length);
+      if (event.key === "ArrowLeft" && photos.length > 1) onChange((index - 1 + photos.length) % photos.length);
+      if (event.key === "ArrowRight" && photos.length > 1) onChange((index + 1) % photos.length);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [index, onChange]);
   const touchStart = (event: TouchEvent) => { startX.current = event.touches[0]?.clientX ?? null; };
   const touchEnd = (event: TouchEvent) => {
-    if (startX.current === null || gallery.length < 2) return;
+    if (startX.current === null || photos.length < 2) return;
     const difference = (event.changedTouches[0]?.clientX ?? startX.current) - startX.current;
-    if (Math.abs(difference) > 50) onChange((index + (difference < 0 ? 1 : -1) + gallery.length) % gallery.length);
+    if (Math.abs(difference) > 50) onChange((index + (difference < 0 ? 1 : -1) + photos.length) % photos.length);
     startX.current = null;
   };
-  return <Dialog onClose={onClose} label={`Gallery image: ${image.alt}`} className="lightbox-panel"><div className="lightbox-image" onTouchStart={touchStart} onTouchEnd={touchEnd}><Image src={image.src} alt={image.alt} fill sizes="90vw" /></div><div className="lightbox-caption"><span>{image.caption || image.category}</span><span>{index + 1} / {gallery.length}</span></div>{gallery.length > 1 && <div className="lightbox-nav"><button type="button" onClick={() => onChange((index - 1 + gallery.length) % gallery.length)} aria-label="Previous image"><ChevronLeft size={22} /></button><button type="button" onClick={() => onChange((index + 1) % gallery.length)} aria-label="Next image"><ChevronRight size={22} /></button></div>}</Dialog>;
+  return <Dialog onClose={onClose} label={`Gallery image: ${image.alt}`} className="lightbox-panel"><div className="lightbox-image" onTouchStart={touchStart} onTouchEnd={touchEnd}><Image src={image.src} alt={image.alt} fill sizes="90vw" /></div><div className="lightbox-caption"><span>{image.caption || image.category}</span><span>{index + 1} / {photos.length}</span></div>{photos.length > 1 && <div className="lightbox-nav"><button type="button" onClick={() => onChange((index - 1 + photos.length) % photos.length)} aria-label="Previous image"><ChevronLeft size={22} /></button><button type="button" onClick={() => onChange((index + 1) % photos.length)} aria-label="Next image"><ChevronRight size={22} /></button></div>}</Dialog>;
 }
 
 function Collaborations() {
@@ -207,8 +236,7 @@ function Footer() {
 export default function Portfolio() {
   const [detailProject, setDetailProject] = useState<Project | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const openVideo = (url: string) => { setDetailProject(null); setVideoUrl(url); };
   const videoId = videoUrl ? (() => { try { const parsed = new URL(videoUrl); if (parsed.hostname === "youtu.be") return parsed.pathname.slice(1); if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(parsed.hostname)) return parsed.searchParams.get("v") || parsed.pathname.split("/").at(-1); return null; } catch { return null; } })() : null;
-  return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Hero /><Highlights /><About /><FilmFeature onDetails={setDetailProject} onWatch={openVideo} /><Projects onDetails={setDetailProject} onWatch={openVideo} /><Dance /><Achievements /><Gallery onOpen={setGalleryIndex} /><Collaborations /><Contact /></main><Footer />{detailProject && <ProjectDialog project={detailProject} onClose={() => setDetailProject(null)} onWatch={openVideo} />}{videoUrl && videoId && <Dialog onClose={() => setVideoUrl(null)} label="Project video" className="video-dialog"><iframe src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`} title="Project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></Dialog>}{galleryIndex !== null && <GalleryDialog index={galleryIndex} onClose={() => setGalleryIndex(null)} onChange={setGalleryIndex} />}</>;
+  return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Hero /><Highlights /><About /><FilmFeature onDetails={setDetailProject} onWatch={openVideo} /><Projects onDetails={setDetailProject} onWatch={openVideo} /><Dance /><Achievements /><Gallery /><Collaborations /><Contact /></main><Footer />{detailProject && <ProjectDialog project={detailProject} onClose={() => setDetailProject(null)} onWatch={openVideo} />}{videoUrl && videoId && <Dialog onClose={() => setVideoUrl(null)} label="Project video" className="video-dialog"><iframe src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`} title="Project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></Dialog>}</>;
 }

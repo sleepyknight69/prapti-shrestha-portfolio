@@ -81,14 +81,46 @@ export const projects: Project[] = [
     role: "Film debut · Actress",
     status: "Shooting completed",
     description: "Kangal Karodpati marks an important milestone in Prapti's artistic journey as her debut feature film, opening a new chapter in her screen acting career.",
+    image: "/images/gallery/kangal-karodpati.webp",
+    imageAlt: "Prapti holding the Kangal Karodpati clapperboard",
     featured: true
   }
 ];
 
-// The source PDF includes one genuine portrait. Add photographs only with accurate categories.
 export const gallery: GalleryImage[] = [
+  { id: "black-gown", src: "/images/gallery/black-gown.webp", category: "Fashion & Modeling", alt: "Black gown in a sunlit room", width: 1283, height: 1800 },
+  { id: "red-runway", src: "/images/gallery/red-runway.webp", category: "Fashion & Modeling", alt: "Red gown in motion on the runway", width: 1080, height: 1620 },
+  { id: "camera", src: "/images/gallery/camera.webp", category: "Behind the Scenes", alt: "Prapti holding a slate beside a film camera", width: 1350, height: 1800 },
+  { id: "pink-garden", src: "/images/gallery/pink-garden.webp", category: "Portraits", alt: "Pink dress beneath flowering branches", width: 1600, height: 1288 },
+  { id: "winner", src: "/images/gallery/winner.webp", category: "Events & Achievements", alt: "Prapti on stage with a winner?s sash and trophy", width: 1201, height: 1800 },
+  { id: "traditional-dress", src: "/images/gallery/traditional-dress.webp", category: "Fashion & Modeling", alt: "Red blouse and blue skirt by the windows", width: 1500, height: 1800 },
+  { id: "kangal-karodpati", src: "/images/gallery/kangal-karodpati.webp", category: "Behind the Scenes", alt: "Prapti holding the Kangal Karodpati clapperboard", width: 1012, height: 1800 },
+  { id: "white-green", src: "/images/gallery/white-green.webp", category: "Portraits", alt: "White and green dress under a leafy tree", width: 1440, height: 1440 },
+  { id: "mountain-view", src: "/images/gallery/mountain-view.webp", category: "Fashion & Modeling", alt: "Black jumpsuit against a mountain landscape", width: 1312, height: 1800 },
+  { id: "coronation", src: "/images/gallery/coronation.webp", category: "Events & Achievements", alt: "Prapti receiving her crown on stage", width: 1080, height: 1620 },
+  { id: "roses", src: "/images/gallery/roses.webp", category: "Portraits", alt: "Prapti in red beside garden roses", width: 1800, height: 1800 },
+  { id: "styling", src: "/images/gallery/styling.webp", category: "Behind the Scenes", alt: "Final hair adjustments before a shoot", width: 768, height: 1024 },
+  { id: "runway", src: "/images/gallery/runway.webp", category: "Fashion & Modeling", alt: "Black evening dress on the runway", width: 1080, height: 1620 },
+  { id: "courtyard", src: "/images/gallery/courtyard.webp", category: "Portraits", alt: "Pink gown by a courtyard fountain", width: 1800, height: 1800 },
+  { id: "panel", src: "/images/gallery/panel.webp", category: "Events & Achievements", alt: "Prapti seated at an event table", width: 1080, height: 1620 },
+  { id: "crew", src: "/images/gallery/crew.webp", category: "Behind the Scenes", alt: "Prapti in red with a crew member and clapperboard", width: 1350, height: 1800 },
+  { id: "blossoms", src: "/images/gallery/blossoms.webp", category: "Portraits", alt: "Prapti looking back beneath pink blossoms", width: 1350, height: 1800 },
+  { id: "mirror", src: "/images/gallery/mirror.webp", category: "Portraits", alt: "Prapti applying lip color at a mirror", width: 1200, height: 1600 },
+  { id: "trophy", src: "/images/gallery/trophy.webp", category: "Events & Achievements", alt: "Prapti raising a trophy on stage", width: 1000, height: 1445 },
+  { id: "hillside", src: "/images/gallery/hillside.webp", category: "Behind the Scenes", alt: "Outdoor shoot with the crew on a hillside", width: 720, height: 1280 },
+  { id: "pink-suit", src: "/images/gallery/pink-suit.webp", category: "Fashion & Modeling", alt: "Pale pink suit on a shaded terrace", width: 1634, height: 1800 },
+  { id: "awards", src: "/images/gallery/awards.webp", category: "Events & Achievements", alt: "Award presentation on stage", width: 1800, height: 1200 },
+  { id: "poolside", src: "/images/gallery/poolside.webp", category: "Portraits", alt: "Traditional attire by a rooftop pool", width: 707, height: 882 },
+  { id: "slate", src: "/images/gallery/slate.webp", category: "Behind the Scenes", alt: "Crew member holding the slate beside Prapti", width: 1350, height: 1800 },
+  { id: "lights", src: "/images/gallery/lights.webp", category: "Portraits", alt: "Evening portrait framed by string lights", width: 1012, height: 1800 },
+  { id: "judges", src: "/images/gallery/judges.webp", category: "Events & Achievements", alt: "Panelists at a long table", width: 1080, height: 720 },
+  { id: "duo", src: "/images/gallery/duo.webp", category: "Portraits", alt: "Two performers posing together outdoors", width: 1200, height: 1600 },
+  { id: "gathering", src: "/images/gallery/gathering.webp", category: "Events & Achievements", alt: "Group seated around a coffee table", width: 1800, height: 1200 },
+  { id: "group", src: "/images/gallery/group.webp", category: "Portraits", alt: "Outdoor group portrait against the sky", width: 576, height: 1280 },
+  { id: "conversation", src: "/images/gallery/conversation.webp", category: "Events & Achievements", alt: "Group conversation with a microphone", width: 1800, height: 1200 },
+  { id: "press", src: "/images/gallery/press.webp", category: "Events & Achievements", alt: "Newspaper clipping of the crowning ceremony", width: 984, height: 1800 },
   { id: "portfolio-portrait", src: site.portrait, alt: "Prapti Shrestha in a yellow dress at an indoor venue", category: "Portraits", caption: "Artist portrait", width: 1152, height: 1536 }
 ];
 
 export const projectCategories: Array<"All Projects" | ProjectCategory> = ["All Projects", "Films", "Music Videos", "Dance Covers", "Advertisements", "Modeling", "Brand Promotions"];
-export const galleryCategories: Array<"All Photos" | GalleryImage["category"]> = ["All Photos", "Portraits", "Fashion & Modeling", "Photoshoots", "Film & Acting", "Dance Performances", "Events & Achievements", "Behind the Scenes"];
+export const galleryCategories: Array<"All Photos" | GalleryImage["category"]> = ["All Photos", "Portraits", "Fashion & Modeling", "Events & Achievements", "Behind the Scenes"];

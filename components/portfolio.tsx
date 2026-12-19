@@ -200,7 +200,7 @@ function GalleryDialog({ photos, index, onClose, onChange }: { photos: typeof ga
 }
 
 function Collaborations() {
-  return <section className="collab-section section-pad"><div className="page-container collab-layout"><div><p className="eyebrow"><span className="eyebrow-line" />07 / AVAILABLE FOR PROJECTS</p><h2>Let&apos;s create<br /><em>something extraordinary.</em></h2><p>Open to creative briefs, auditions and collaborations that make room for compelling stories and expressive work.</p><a href="#contact" className="button button-light">Send Professional Enquiry <ArrowUpRight size={16} /></a></div><div className="opportunity-grid">{site.opportunities.map(item => <span key={item}><Check size={14} />{item}</span>)}</div></div></section>;
+  return <section className="collab-section section-pad"><div className="page-container collab-layout"><div><p className="eyebrow"><span className="eyebrow-line" />07 / AVAILABLE FOR PROJECTS</p><h2>Let&apos;s create<br /><em>something extraordinary.</em></h2><p>Open to creative briefs, auditions and collaborations that make room for compelling stories and expressive work.</p></div><div className="opportunity-grid">{site.opportunities.map(item => <span key={item}><Check size={14} />{item}</span>)}</div></div></section>;
 }
 
 function EnquiryForm() {

@@ -84,7 +84,7 @@ function Hero() {
       </div>
       <a href="#highlights" className="scroll-cue" aria-label="Scroll to career highlights"><ArrowDown size={15} /> SCROLL TO DISCOVER</a>
     </div>
-    <div className="hero-visual"><Image src={site.portrait} alt="Prapti Shrestha in a yellow dress, looking toward the camera" fill sizes="(max-width: 900px) 100vw, 45vw" priority className="hero-image" /><div className="hero-image-shade" /><span className="hero-side-label">PRAPTI SHRESTHA / OFFICIAL PORTFOLIO</span><div className="hero-image-caption"><span>01 / A NEW CHAPTER</span><span>KATHMANDU, NEPAL</span></div></div>
+    <div className="hero-visual"><Image src={site.portrait} alt="Prapti Shrestha in a yellow dress, looking toward the camera" fill sizes="(max-width: 900px) 100vw, 45vw" priority className="hero-image" /></div>
   </section>;
 }
 
